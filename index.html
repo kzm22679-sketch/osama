@@ -1,0 +1,210 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>معايدة عيد الأضحى</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #08131d;
+      --panel: rgba(255, 255, 255, 0.08);
+      --panel-strong: rgba(255, 255, 255, 0.14);
+      --accent: #f69f10;
+      --text: #f5f7fb;
+      --muted: #b2c2d2;
+      --shadow: 0 25px 70px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: radial-gradient(circle at top left, rgba(246, 159, 16, 0.15), transparent 30%),
+                  radial-gradient(circle at bottom right, rgba(25, 160, 205, 0.17), transparent 25%),
+                  linear-gradient(135deg, #0b1925 0%, #08131d 48%, #0f2435 100%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .container {
+      width: min(100%, 780px);
+      background: rgba(7, 14, 24, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero {
+      padding: 36px 32px 28px;
+      background: linear-gradient(180deg, rgba(246, 159, 16, 0.14), rgba(255, 255, 255, 0.02));
+      backdrop-filter: blur(12px);
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2rem, 3vw, 3rem);
+      line-height: 1.05;
+    }
+
+    .hero p {
+      margin: 16px 0 0;
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 680px;
+    }
+
+    .panel {
+      display: grid;
+      gap: 20px;
+      padding: 28px 32px 36px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+    }
+
+    .form-group {
+      display: grid;
+      gap: 14px;
+    }
+
+    label {
+      font-size: 0.98rem;
+      color: var(--muted);
+    }
+
+    input,
+    select,
+    button {
+      width: 100%;
+      font-size: 1rem;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      outline: none;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input,
+    select {
+      padding: 16px 18px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+    }
+
+    input:focus,
+    select:focus,
+    button:focus {
+      border-color: rgba(246, 159, 16, 0.7);
+      box-shadow: 0 0 0 4px rgba(246, 159, 16, 0.12);
+      transform: translateY(-1px);
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      padding: 16px 18px;
+      color: #0b1722;
+      background: linear-gradient(135deg, #f4b449, #f6901c);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+    }
+
+    .result {
+      display: none;
+      padding: 24px;
+      border-radius: 20px;
+      background: rgba(14, 28, 45, 0.92);
+      border: 1px solid rgba(246, 159, 16, 0.15);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+      position: relative;
+    }
+
+    .result.show {
+      display: block;
+      animation: fadeIn 0.45s ease;
+    }
+
+    .result h2 {
+      margin: 0 0 12px;
+      font-size: 1.7rem;
+    }
+
+    .result p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.8;
+      white-space: pre-line;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .tag {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #d8e3ef;
+      font-size: 0.92rem;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 640px) {
+      .hero,
+      .panel {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <h1>قاعدة بيانات معايدات عيد الأضحى</h1>
+      <p>أدخل اسما من القائمة أو اكتب الاسم ثم اضغط عرض المعايدة لتحصل على رسالة تهنئة خاصة.</p>
+    </section>
+
+    <section class="panel">
+      <div class="card">
+        <div class="form-group">
+          <label for="guestName">اسم الضيف</label>
+          <input id="guestName" placeholder="اكتب الاسم هنا ثم اضغط عرض المعايدة" autocomplete="off" />
+        </div>
+        <button id="loginButton">عرض المعايدة</button>
+      </div>
+
+      <div class="card result" id="resultCard">
+        <h2 id="resultTitle"></h2>
+        <p id="resultText"></p>
+      </div>
+    </section>
+  </div>
+
+  <script src="mine.js"></script>
+</body>
+</html>
